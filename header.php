@@ -1,8 +1,10 @@
 <?php
 $menu = [
-   
-    'loan_form.php' => 'Pinjam',
-    'loans.php'     => 'Pinjaman',
+    'index.php'      => 'Peralatan',
+    'categories.php' => 'Kategori',
+    'report.php'     => 'Laporan',
+    'loan_form.php'  => 'Pinjam',
+    'loans.php'      => 'Pinjaman',
 ];
 ?>
 <!DOCTYPE html>
