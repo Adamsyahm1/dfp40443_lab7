@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 function createLoan(PDO $pdo, string $borrower, array $items): int
 {
-   // $pdo->beginTransaction();
+   $pdo->beginTransaction();
 
     try {
         $insertLoan = $pdo->prepare(
@@ -36,12 +36,12 @@ function createLoan(PDO $pdo, string $borrower, array $items): int
             $addItem->execute([$loanId, $equipmentId, $quantity]);
         }
 
-        // $pdo->commit();
+         $pdo->commit();
         return $loanId;
     } catch (Throwable $error) {
-       // if ($pdo->inTransaction()) {
-       //     $pdo->rollBack();
-       // }
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
         throw $error;
     }
 }
